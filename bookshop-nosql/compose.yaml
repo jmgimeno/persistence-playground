@@ -1,0 +1,24 @@
+# The databases of the examples:
+#   docker compose up -d --wait      start them
+#   docker compose down              stop them, and forget the data
+# The tests do not need this file: Testcontainers starts its own databases.
+name: bookshop-nosql
+
+services:
+  mongodb:
+    image: mongo:8
+    ports: ["127.0.0.1:27017:27017"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 3s
+      retries: 20
+
+  neo4j:
+    image: neo4j:5-community
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]   # 7474: the browser, http://localhost:7474
+    environment:
+      NEO4J_AUTH: none                                       # only for these examples
+    healthcheck:
+      test: ["CMD", "cypher-shell", "RETURN 1"]
+      interval: 3s
+      retries: 40

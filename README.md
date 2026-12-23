@@ -26,3 +26,24 @@ You only need a JDK (21 or later). The database is H2, in memory: there is nothi
 ./gradlew :bookshop:tables              # the tables that JPA creates from the classes
 ./gradlew :bookshop:test                # everything; the PostgreSQL tests need Docker
 ```
+
+## `bookshop-nosql`
+
+The same bookshop with two NoSQL databases, each with its own Java driver.
+
+| Package | What to look at |
+| --- | --- |
+| `mongodb` | An order is one document: from records to documents, queries on nested fields, an update, an aggregation pipeline and an index |
+| `neo4j` | People, authors and books as a graph: Cypher with parameters, and a transaction |
+
+The tests start the databases by themselves with Testcontainers; you only need Docker running. To run the
+examples by hand, start them with Docker Compose:
+
+```
+./gradlew :bookshop-nosql:test
+
+docker compose -f bookshop-nosql/compose.yaml up -d --wait
+./gradlew :bookshop-nosql:mongodb
+./gradlew :bookshop-nosql:neo4j         # and look at the graph in http://localhost:7474
+docker compose -f bookshop-nosql/compose.yaml down
+```
