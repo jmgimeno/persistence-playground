@@ -1,0 +1,83 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <!-- The tables already exist (schema.sql): JPA adapts to them. -->
+    <persistence-unit name="bookshop">
+        <class>cat.udl.eps.amp.bookshop.dao.Book</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:bookshop"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="hibernate.show_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <!-- JPA creates the tables from the classes: handy to learn and to test, not for production. -->
+    <persistence-unit name="associations">
+        <class>cat.udl.eps.amp.bookshop.associations.Author</class>
+        <class>cat.udl.eps.amp.bookshop.associations.Book</class>
+        <class>cat.udl.eps.amp.bookshop.associations.Review</class>
+        <class>cat.udl.eps.amp.bookshop.associations.Customer</class>
+        <class>cat.udl.eps.amp.bookshop.associations.Address</class>
+        <class>cat.udl.eps.amp.bookshop.associations.Phone</class>
+        <class>cat.udl.eps.amp.bookshop.associations.LoyaltyCard</class>
+        <class>cat.udl.eps.amp.bookshop.associations.Order</class>
+        <class>cat.udl.eps.amp.bookshop.associations.OrderLine</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:associations"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+            <property name="hibernate.generate_statistics" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <!-- Inheritance: SingleTable -->
+    <persistence-unit name="single-table">
+        <class>cat.udl.eps.amp.bookshop.inheritance.SingleTable$Item</class>
+        <class>cat.udl.eps.amp.bookshop.inheritance.SingleTable$Novel</class>
+        <class>cat.udl.eps.amp.bookshop.inheritance.SingleTable$AudioBook</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:single-table"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+            <property name="hibernate.generate_statistics" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <!-- Inheritance: Joined -->
+    <persistence-unit name="joined">
+        <class>cat.udl.eps.amp.bookshop.inheritance.Joined$Item</class>
+        <class>cat.udl.eps.amp.bookshop.inheritance.Joined$Novel</class>
+        <class>cat.udl.eps.amp.bookshop.inheritance.Joined$AudioBook</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:joined"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+            <property name="hibernate.generate_statistics" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <!-- Inheritance: TablePerClass -->
+    <persistence-unit name="table-per-class">
+        <class>cat.udl.eps.amp.bookshop.inheritance.TablePerClass$Item</class>
+        <class>cat.udl.eps.amp.bookshop.inheritance.TablePerClass$Novel</class>
+        <class>cat.udl.eps.amp.bookshop.inheritance.TablePerClass$AudioBook</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:table-per-class"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+            <property name="hibernate.generate_statistics" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
