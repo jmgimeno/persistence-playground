@@ -2,12 +2,14 @@ package cat.udl.eps.amp.bookshop;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Persistence;
+import org.hibernate.resource.jdbc.spi.StatementInspector;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 
-/** Shows the tables that JPA creates from the classes. */
+/** Shows the tables that JPA creates from the classes, and the SQL of a polymorphic query. */
 public class Tables {
 
     public static void main(String[] args) {
@@ -17,6 +19,14 @@ public class Tables {
                  var em = factory.createEntityManager()) {
                 columnsByTable(em).forEach((table, columns) ->
                         System.out.println(table + "(" + String.join(", ", columns) + ")"));
+            }
+        }
+        for (String unit : List.of("single-table", "joined", "table-per-class")) {
+            System.out.println("\n== " + unit + ": SELECT i FROM Item i");
+            try (var factory = Persistence.createEntityManagerFactory(unit,
+                    Map.of("hibernate.session_factory.statement_inspector", (StatementInspector) Tables::show));
+                 var em = factory.createEntityManager()) {
+                em.createQuery("SELECT i FROM Item i", Object.class).getResultList();
             }
         }
     }
@@ -36,5 +46,11 @@ public class Tables {
             tables.computeIfAbsent(row[0].toString().toLowerCase(), t -> new ArrayList<>()).add(column);
         }
         return tables;
+    }
+
+    /** Hibernate calls it before each statement: it shows the queries, but not the DDL. */
+    private static String show(String sql) {
+        if (sql.startsWith("select")) System.out.println(sql);
+        return sql;
     }
 }

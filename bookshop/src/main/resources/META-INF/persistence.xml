@@ -80,4 +80,17 @@
             <property name="hibernate.generate_statistics" value="true"/>
         </properties>
     </persistence-unit>
+
+    <!-- Two transactions at the same time -->
+    <persistence-unit name="concurrency">
+        <class>cat.udl.eps.amp.bookshop.concurrency.PlainBook</class>
+        <class>cat.udl.eps.amp.bookshop.concurrency.VersionedBook</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:concurrency"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+        </properties>
+    </persistence-unit>
 </persistence>
