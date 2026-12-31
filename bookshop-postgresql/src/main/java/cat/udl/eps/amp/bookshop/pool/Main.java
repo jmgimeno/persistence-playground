@@ -1,6 +1,6 @@
 package cat.udl.eps.amp.bookshop.pool;
 
-import cat.udl.eps.amp.bookshop.dao.Database;
+import cat.udl.eps.amp.bookshop.repository.Database;
 import com.zaxxer.hikari.HikariDataSource;
 import org.postgresql.ds.PGSimpleDataSource;
 

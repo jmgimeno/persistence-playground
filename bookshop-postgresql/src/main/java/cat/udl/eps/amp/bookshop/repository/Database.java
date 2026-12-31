@@ -1,4 +1,4 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import javax.sql.DataSource;
 import java.io.IOException;
@@ -6,7 +6,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 
-/** Creates the tables, and the first books, of the DAO examples. */
+/** Creates the tables, and the first books, of the repository examples. */
 public class Database {
 
     // The PostgreSQL of compose.yaml; persistence.xml has the same values.

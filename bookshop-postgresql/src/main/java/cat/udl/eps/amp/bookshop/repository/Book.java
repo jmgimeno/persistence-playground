@@ -1,4 +1,4 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * A book. {@link JdbcBookDAO} ignores the annotations; {@link JpaBookDAO} lives on them.
+ * A book. {@link JdbcBookRepository} ignores the annotations; {@link JpaBookRepository} lives on them.
  */
 @Entity
 @Table(name = "book")

@@ -1,4 +1,4 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -8,11 +8,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
-public class JpaBookDAO implements BookDAO {
+public class JpaBookRepository implements BookRepository {
 
     private final EntityManagerFactory factory;
 
-    public JpaBookDAO(EntityManagerFactory factory) {
+    public JpaBookRepository(EntityManagerFactory factory) {
         this.factory = factory;
     }
 

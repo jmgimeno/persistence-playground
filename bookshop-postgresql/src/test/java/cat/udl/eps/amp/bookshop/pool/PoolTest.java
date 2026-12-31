@@ -1,7 +1,7 @@
 package cat.udl.eps.amp.bookshop.pool;
 
 import cat.udl.eps.amp.bookshop.TestDatabase;
-import cat.udl.eps.amp.bookshop.dao.Book;
+import cat.udl.eps.amp.bookshop.repository.Book;
 import com.zaxxer.hikari.HikariDataSource;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceException;

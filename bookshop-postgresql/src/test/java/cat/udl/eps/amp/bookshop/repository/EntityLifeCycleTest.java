@@ -1,6 +1,7 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import cat.udl.eps.amp.bookshop.TestDatabase;
+import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -37,6 +38,34 @@ class EntityLifeCycleTest {
         assertFalse(em.contains(book));                 // removed
         em.getTransaction().commit();
         assertNull(em.find(Book.class, book.getId()));
+    }
+
+    @Test
+    void a_removed_object_still_has_its_id() {
+        em.getTransaction().begin();
+        var dune = em.find(Book.class, 1L);
+        em.remove(dune);
+        em.getTransaction().commit();                   // the row is not there any more…
+        assertEquals(1L, dune.getId());                 // …but the object is, and so is its id
+        em.getTransaction().begin();
+        assertThrows(EntityExistsException.class, () -> em.persist(dune));   // "detached entity"
+        em.getTransaction().rollback();
+        dune.setId(null);
+        em.getTransaction().begin();
+        em.persist(dune);                               // now it is new: another row, another id
+        em.getTransaction().commit();
+        assertNotEquals(1L, dune.getId());
+    }
+
+    @Test
+    void persist_undoes_a_remove_before_the_commit() {
+        em.getTransaction().begin();
+        var dune = em.find(Book.class, 1L);
+        em.remove(dune);
+        em.persist(dune);
+        assertTrue(em.contains(dune));                  // managed again
+        em.getTransaction().commit();
+        assertEquals(new BigDecimal("12.00"), priceInDatabase());
     }
 
     @Test

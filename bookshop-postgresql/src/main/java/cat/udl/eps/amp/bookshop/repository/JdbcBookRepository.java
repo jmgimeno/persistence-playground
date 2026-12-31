@@ -1,4 +1,4 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import javax.sql.DataSource;
 import java.sql.ResultSet;
@@ -9,11 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class JdbcBookDAO implements BookDAO {
+public class JdbcBookRepository implements BookRepository {
 
     private final DataSource dataSource;
 
-    public JdbcBookDAO(DataSource dataSource) {
+    public JdbcBookRepository(DataSource dataSource) {
         this.dataSource = dataSource;
     }
 

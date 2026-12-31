@@ -9,7 +9,7 @@ repositories {
 application {
     // docker compose up -d --wait postgresql
     // ./gradlew :bookshop-postgresql:run --args=jdbc     (or --args=jpa)
-    mainClass = "cat.udl.eps.amp.bookshop.dao.Main"
+    mainClass = "cat.udl.eps.amp.bookshop.repository.Main"
     applicationDefaultJvmArgs = listOf("-Dorg.jboss.logging.provider=slf4j")   // a quieter Hibernate
 }
 

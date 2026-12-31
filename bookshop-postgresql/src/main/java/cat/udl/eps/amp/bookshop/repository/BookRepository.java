@@ -1,13 +1,13 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Data Access Object: what the program needs from the database, without saying how it is done.
+ * The books, seen from the program: what it needs from the database, without saying how it is done.
  * No method mentions SQL, connections or JPA.
  */
-public interface BookDAO {
+public interface BookRepository {
 
     List<Book> findAll();
 

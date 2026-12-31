@@ -1,4 +1,4 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import com.zaxxer.hikari.HikariDataSource;
 import jakarta.persistence.Persistence;
@@ -17,16 +17,16 @@ public class Main {
             Database.create(pool);
             if (args.length > 0 && args[0].equals("jpa")) {
                 try (var factory = Persistence.createEntityManagerFactory("bookshop")) {
-                    run(new JpaBookDAO(factory));
+                    run(new JpaBookRepository(factory));
                 }
             } else {
-                run(new JdbcBookDAO(pool));
+                run(new JdbcBookRepository(pool));
             }
         }
     }
 
     /** Knows only the interface. */
-    static void run(BookDAO books) {
+    static void run(BookRepository books) {
         var hobbit = new Book("9780261102217", "The Hobit",
                 new BigDecimal("11.50"), LocalDate.of(1937, 9, 21), 4);
         books.add(hobbit);

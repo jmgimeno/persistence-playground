@@ -1,4 +1,4 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import cat.udl.eps.amp.bookshop.TestDatabase;
 import org.junit.jupiter.api.AfterEach;

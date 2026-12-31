@@ -1,19 +1,19 @@
-package cat.udl.eps.amp.bookshop.dao;
+package cat.udl.eps.amp.bookshop.repository;
 
 import cat.udl.eps.amp.bookshop.TestDatabase;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import org.junit.jupiter.api.AfterEach;
 
-class JpaBookDAOTest extends BookDAOContract {
+class JpaBookRepositoryTest extends BookRepositoryContract {
 
     private final TestDatabase db = TestDatabase.withBooks();
     private final EntityManagerFactory factory = Persistence.createEntityManagerFactory("bookshop",
             db.jpaProperties());
-    private final BookDAO dao = new JpaBookDAO(factory);
+    private final BookRepository books = new JpaBookRepository(factory);
 
     @Override
-    BookDAO dao() { return dao; }
+    BookRepository books() { return books; }
 
     @AfterEach
     void close() {

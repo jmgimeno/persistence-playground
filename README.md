@@ -29,7 +29,7 @@ If port 5432 is already in use, you probably have another PostgreSQL running: st
 
 | Package | What to look at |
 | --- | --- |
-| `dao` | One interface, `BookDAO`, and two implementations: `JdbcBookDAO` and `JpaBookDAO`. SQL injection (`BookSearch`), a transaction (`Sales`) and the life cycle of an entity (`EntityLifeCycleTest`) |
+| `repository` | One interface, `BookRepository`, and two implementations: `JdbcBookRepository` and `JpaBookRepository`. SQL injection (`BookSearch`), a transaction (`Sales`) and the life cycle of an entity (`EntityLifeCycleTest`) |
 | `associations` | 1:1, 1:N, N:1 and N:M, in one and in both directions; lazy loading and the N+1 problem (`AssociationsTest`) |
 | `inheritance` | The same classes with the three strategies: single table, joined and table per class |
 | `concurrency` | Two people change the same book: the lost update, and `@Version`; `equals` and `hashCode` of an entity (`ConcurrencyTest`) |
@@ -37,7 +37,7 @@ If port 5432 is already in use, you probably have another PostgreSQL running: st
 | `migrations` | How the tables change when they already have data, with Flyway: the files of `db/migration` (`MigrationsTest`) |
 
 ```
-./gradlew :bookshop-postgresql:run --args=jdbc     # the DAO with JDBC
+./gradlew :bookshop-postgresql:run --args=jdbc     # the repository with JDBC
 ./gradlew :bookshop-postgresql:run --args=jpa      # the same program with JPA, showing the SQL it sends
 ./gradlew :bookshop-postgresql:tables              # the tables that JPA creates from the classes, and the SQL of a polymorphic query
 ./gradlew :bookshop-postgresql:pool                # the time of a query, with and without the pool
@@ -45,7 +45,7 @@ If port 5432 is already in use, you probably have another PostgreSQL running: st
 ```
 
 To look at the tables: `docker compose exec postgresql psql -U bookshop`, or any client, with user and password
-`bookshop`. The DAO example is in the schema `public`, and each of the others has its own (`associations`, `joined`…).
+`bookshop`. The `repository` example is in the schema `public`, and each of the others has its own (`associations`, `joined`…).
 
 Two ways of using Testcontainers in the tests: one container shared by all of them, with a new database for each
 test (`TestDatabase`), and one container for each class, with `@Testcontainers` and `@Container` (`BookGraphTest`,

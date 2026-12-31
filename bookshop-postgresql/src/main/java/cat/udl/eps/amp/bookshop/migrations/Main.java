@@ -1,6 +1,6 @@
 package cat.udl.eps.amp.bookshop.migrations;
 
-import cat.udl.eps.amp.bookshop.dao.Database;
+import cat.udl.eps.amp.bookshop.repository.Database;
 import org.flywaydb.core.Flyway;
 
 /** Applies the files of db/migration that this database does not have yet. Run it twice. */

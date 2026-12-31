@@ -5,7 +5,7 @@
 
     <!-- The tables already exist (schema.sql): JPA adapts to them. -->
     <persistence-unit name="bookshop">
-        <class>cat.udl.eps.amp.bookshop.dao.Book</class>
+        <class>cat.udl.eps.amp.bookshop.repository.Book</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/bookshop"/>

@@ -1,6 +1,6 @@
 package cat.udl.eps.amp.bookshop;
 
-import cat.udl.eps.amp.bookshop.dao.Database;
+import cat.udl.eps.amp.bookshop.repository.Database;
 import org.postgresql.ds.PGSimpleDataSource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
