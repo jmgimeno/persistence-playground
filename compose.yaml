@@ -1,0 +1,39 @@
+# The databases of the examples:
+#   docker compose up -d --wait               start the three of them
+#   docker compose up -d --wait postgresql    …or only one: postgresql, mongodb, neo4j
+#   docker compose down -v                    stop them, and forget the data
+# The tests do not need this file: Testcontainers starts its own databases.
+name: bookshop
+
+services:
+  postgresql:
+    image: postgres:19-alpine
+    ports: ["127.0.0.1:5432:5432"]
+    environment:                                             # only for these examples
+      POSTGRES_DB: bookshop
+      POSTGRES_USER: bookshop
+      POSTGRES_PASSWORD: bookshop
+    volumes:
+      - ./bookshop-postgresql/schemas.sql:/docker-entrypoint-initdb.d/schemas.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "bookshop"]
+      interval: 2s
+      retries: 30
+
+  mongodb:
+    image: mongo:9
+    ports: ["127.0.0.1:27017:27017"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 3s
+      retries: 20
+
+  neo4j:
+    image: neo4j:2026-community
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]   # 7474: the browser, http://localhost:7474
+    environment:
+      NEO4J_AUTH: none                                       # only for these examples
+    healthcheck:
+      test: ["CMD", "cypher-shell", "RETURN 1"]
+      interval: 3s
+      retries: 40
