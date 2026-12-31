@@ -103,6 +103,10 @@ fabric.properties
 # Android studio 3.1+ serialized cache file
 .idea/caches/build_file_checksums.ser
 
+# CheckStyle-IDEA and GitHub Copilot plugins
+.idea/checkstyle-idea.xml
+.idea/copilot.data.migration.*.xml
+
 ### Gradle template
 .gradle
 **/build/
